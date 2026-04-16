@@ -47,6 +47,6 @@ jobs:
 
       - name: Publish to Maven Central
         run: |
-          mvn --no-transfer-progress --batch-mode -DskipTests \
+          mvn --no-transfer-progress --batch-mode -Dmaven.test.skip=true \
             -Dgpg.keyname=${{ secrets.GPG_KEY_ID }} \
             deploy
