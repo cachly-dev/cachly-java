@@ -104,7 +104,7 @@
               <goal>generate</goal>
             </goals>
             <configuration>
-              <inputSpec>${project.basedir}/../../docs/public/api/openapi.yaml</inputSpec>
+              <inputSpec>${project.basedir}/openapi.yaml</inputSpec>
               <generatorName>java</generatorName>
               <library>native</library>
               <generateApis>false</generateApis>
