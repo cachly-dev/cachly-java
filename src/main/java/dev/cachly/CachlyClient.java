@@ -579,7 +579,7 @@ public final class CachlyClient implements Closeable {
      */
     public PubSubClient pubsub() {
         if (pubsubUrl == null) throw new CachlyException("pubsub() requires pubsubUrl.");
-        return new PubSubClient(pubsubUrl);
+        return new PubSubClient(pubsubUrl, HttpClient.newHttpClient(), MAPPER);
     }
 
     /**
@@ -588,7 +588,7 @@ public final class CachlyClient implements Closeable {
      */
     public WorkflowClient workflow() {
         if (workflowUrl == null) throw new CachlyException("workflow() requires workflowUrl.");
-        return new WorkflowClient(workflowUrl);
+        return new WorkflowClient(workflowUrl, HttpClient.newHttpClient(), MAPPER);
     }
 
     /**
