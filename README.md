@@ -1,8 +1,12 @@
 # cachly Java SDK
 
-Official Java SDK for [cachly.dev](https://cachly.dev) – Managed Valkey/Redis cache.
+> Official Java SDK for [cachly.dev](https://cachly.dev) —  
+> Managed Valkey/Redis cache built for AI apps. **GDPR-compliant · German servers · Live in 30 seconds.**
 
-**DSGVO-compliant · German servers · 30s provisioning**
+[![Maven Central](https://img.shields.io/maven-central/v/dev.cachly/cachly-java?logo=apache-maven)](https://central.sonatype.com/artifact/dev.cachly/cachly-java)
+[![Java 17+](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk)](https://central.sonatype.com/artifact/dev.cachly/cachly-java)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
+[![GDPR: EU-only](https://img.shields.io/badge/GDPR-EU%20only-green)](https://cachly.dev/legal)
 
 ## Installation
 
@@ -11,13 +15,13 @@ Official Java SDK for [cachly.dev](https://cachly.dev) – Managed Valkey/Redis 
 <dependency>
   <groupId>dev.cachly</groupId>
   <artifactId>cachly-java</artifactId>
-  <version>0.1.0-beta.1</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
 **Gradle:**
 ```groovy
-implementation 'dev.cachly:cachly-java:0.1.0-beta.1'
+implementation 'dev.cachly:cachly-java:0.1.1'
 ```
 
 > Requires Java 17+. Uses Jedis 5 and Jackson.
@@ -121,9 +125,9 @@ public class UserService {
 | `semantic()` | `SemanticCache` helper |
 | `raw()` | Direct `UnifiedJedis` access |
 
-## Batch API – mehrere Ops in einem Round-Trip
+## Batch API — Multiple Ops in One Round-Trip
 
-Bündelt GET/SET/DEL/EXISTS/TTL-Ops in **einem** HTTP-Request oder einer Jedis-Pipeline.
+Bundle GET/SET/DEL/EXISTS/TTL operations into **one** HTTP request or Jedis pipeline.
 
 ```java
 CachlyClient cache = CachlyClient.builder()
@@ -142,8 +146,39 @@ List<BatchOpResult> results = cache.batch(List.of(
 String  user  = results.get(0).getValue();         // null on miss
 boolean ok    = results.get(2).isOk();
 boolean found = results.get(3).isExists();
-long    secs  = results.get(4).getTtlSeconds();    // -1 = kein TTL, -2 = nicht vorhanden
+long    secs  = results.get(4).getTtlSeconds();    // -1 = no TTL, -2 = key missing
 ```
+
+---
+
+## AI Dev Brain — Persistent Memory for Your Coding Assistant
+
+cachly ships a **30-tool MCP server** that gives Claude Code, Cursor, GitHub Copilot, and Windsurf a persistent memory across sessions — so they never forget your architecture, lessons learned, or last session context.
+
+```bash
+npx @cachly-dev/init
+```
+
+Or configure manually in your editor (`~/.vscode/mcp.json` / `.cursor/mcp.json`):
+
+```json
+{
+  "servers": {
+    "cachly": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@cachly-dev/mcp-server"],
+      "env": { "CACHLY_JWT": "your-jwt-token" }
+    }
+  }
+}
+```
+
+`session_start(instance_id, focus)` returns a full briefing in one call: last session summary, relevant lessons, open failures, brain health. 60 % fewer file reads, instant context, zero re-discovery.
+
+→ Full docs: [cachly.dev/docs/ai-memory](https://cachly.dev/docs/ai-memory)
+
+---
 
 ## Environment Variables
 
@@ -156,6 +191,13 @@ CACHLY_VECTOR_URL=https://api.cachly.dev/v1/sem/your-vector-token
 
 Find both values in your [cachly.dev dashboard](https://cachly.dev/instances).
 
-## License
+## Links
 
+- 📖 [cachly.dev docs](https://cachly.dev/docs)
+- 🧠 [AI Memory / MCP Server](https://cachly.dev/docs/ai-memory)
+- 🐛 [Issues](https://github.com/cachly-dev/sdk-java/issues)
+- 📦 [Maven Central](https://central.sonatype.com/artifact/dev.cachly/cachly-java)
 
+---
+
+MIT © [cachly.dev](https://cachly.dev)
