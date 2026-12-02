@@ -10,7 +10,7 @@
   <packaging>jar</packaging>
 
   <name>cachly-java</name>
-  <description>Official Java SDK for cachly.dev – Managed Valkey/Redis cache with semantic AI caching</description>
+  <description>Community-maintained Java client for the cachly cache API. cachly is shared team memory for AI coding tools: https://cachly.dev</description>
   <url>https://cachly.dev</url>
 
   <licenses>
