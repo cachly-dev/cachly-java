@@ -48,7 +48,7 @@ publishing {
             from(components["java"])
             pom {
                 name.set("cachly-java")
-                description.set("Official Java SDK for cachly.dev – Managed Valkey/Redis cache with semantic AI caching")
+                description.set("Community-maintained Java client for the cachly cache API. cachly is shared team memory for AI coding tools: https://cachly.dev")
                 url.set("https://cachly.dev")
                 licenses {
                     license {
